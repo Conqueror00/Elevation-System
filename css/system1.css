@@ -1,0 +1,144 @@
+body{
+background:#0a0f1c;
+color:white;
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+padding:0;
+}
+
+.container{
+padding:15px;
+}
+
+h1{
+text-align:center;
+color:#00e5ff;
+font-size: clamp(20px, 6vw, 32px);
+}
+
+.card{
+background:#111a2e;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,229,255,0.3);
+text-align: center;
+}
+
+h2{
+color:#00e5ff;
+font-size: clamp(16px, 4vw, 22px);
+}
+
+/* ===== BASIC INFO CARD ===== */
+.basic-info{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.avatar img{
+width:130px;
+border-radius:12px;
+box-shadow:0 0 15px #00e5ff;
+animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{ box-shadow:0 0 10px #00e5ff; }
+to{   box-shadow:0 0 25px #00e5ff; }
+}
+
+/* ===== NAV CARD ===== */
+.nav{
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 4px;
+}
+.nav h3{
+  margin: 4px 2px;
+  font-size: clamp(12px, 3vw, 16px);
+}
+.nav h3 a{
+  color:#00e5ff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ===== STAT ROWS ===== */
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid #1f2a44;
+    font-size: clamp(13px, 3.5vw, 16px);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.plus-btn {
+    background: none;
+    border: 2px solid #00e5ff;
+    color: #00e5ff;
+    border-radius: 6px;
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+    /* Touch-friendly minimum */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.plus-btn:hover:not(:disabled) {
+    background: #00e5ff;
+    color: #0a0f1c;
+}
+
+.plus-btn:disabled {
+    border-color: #1f2a44;
+    color: #1f2a44;
+    cursor: not-allowed;
+}
+
+/* ===== INFO TEXT (basic info row) ===== */
+.info-text{
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  flex-wrap:wrap;
+  width:100%;
+  gap:8px;
+}
+
+.info-text p{
+  margin:0;
+  font-size: clamp(12px, 3vw, 15px);
+}
+
+/* ===== MOBILE (≤600px) ===== */
+@media(max-width:600px){
+  .basic-info{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .avatar img{
+    margin-top:10px;
+    width: 110px;
+  }
+
+  .info-text{
+    gap: 6px;
+  }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevation System</title>
+<link rel="stylesheet" href="css/system1.css">
+<link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+<link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    
+    <div class="container">
+        <h1>Elevation System</h1>
+
+        <section class="card basic-info">
+            <h2>Basic Info</h2>
+            <div class="info-text">
+                <p>Name: Solomon</p>
+                <p>Level: <span id="levelDisplay">1</span></p>
+                <p>Rank: <span id="rankDisplay">F</span></p>
+                <p>EXP: <span id="expDisplay">0 / 500</span></p>
+                <p>Stat Points: <span id="statPointsDisplay">0</span></p>
+            </div>
+            <div class="avatar">
+                <img src="img/shadow-avatar.png" alt="Character">
+            </div>
+        </section>
+
+        <section class="card nav" style="flex-wrap:wrap;gap:4px;padding:8px 4px;">
+            <h3><a href="Skills.html">Skills</a></h3>
+            <h3><a href="Daily Quest.html">Daily Quest</a></h3>
+            <h3><a href="Side quest.html">Side Quest</a></h3>
+            <h3><a href="Main quest.html">Main Quest</a></h3>
+        </section>
+
+        <section class="card">
+            <h2>Core Stats</h2>
+            <div class="stat-row">
+                <span>Strength: <span id="stat-strength">0</span></span>
+                <button class="plus-btn" onclick="addStat('strength')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>Intelligence: <span id="stat-intelligence">0</span></span>
+                <button class="plus-btn" onclick="addStat('intelligence')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>Wisdom: <span id="stat-wisdom">0</span></span>
+                <button class="plus-btn" onclick="addStat('wisdom')">+</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Survival</h2>
+            <div class="stat-row">
+                <span>Health: <span id="stat-health">0</span></span>
+                <button class="plus-btn" onclick="addStat('health')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>Stamina: <span id="stat-stamina">0</span></span>
+                <button class="plus-btn" onclick="addStat('stamina')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>Endurance: <span id="stat-endurance">0</span></span>
+                <button class="plus-btn" onclick="addStat('endurance')">+</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Inner Energy</h2>
+            <div class="stat-row">
+                <span>Focus: <span id="stat-focus">0</span></span>
+                <button class="plus-btn" onclick="addStat('focus')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>Discipline: <span id="stat-discipline">0</span></span>
+                <button class="plus-btn" onclick="addStat('discipline')">+</button>
+            </div>
+        </section>
+
+    </div>
+
+<script>
+    const XP_PER_LEVEL = 1000;
+    const STAT_POINTS_PER_LEVEL = 3;
+
+    const RANKS = ["F", "E", "D", "C", "B", "A", "S"];
+
+    const statKeys = ["strength", "intelligence", "wisdom", "health", "stamina", "endurance", "focus", "discipline"];
+
+    /* ---- Load from localStorage ---- */
+    function getNum(key, def = 0) {
+        return parseInt(localStorage.getItem(key) ?? def);
+    }
+
+    let totalXP       = getNum("totalXP");
+    let statPoints    = getNum("statPoints");
+    let lastLevel     = getNum("lastLevel", 1);
+
+    /* ---- Calculate level & check for level ups ---- */
+    function getLevel(xp) {
+        return Math.floor(xp / XP_PER_LEVEL) + 1;
+    }
+
+    function getRank(level) {
+        const i = Math.min(Math.floor((level - 1) / 5), RANKS.length - 1);
+        return RANKS[i];
+    }
+
+    function checkLevelUps() {
+        const currentLevel = getLevel(totalXP);
+        if (currentLevel > lastLevel) {
+            const levelsGained = currentLevel - lastLevel;
+            statPoints += levelsGained * STAT_POINTS_PER_LEVEL;
+            lastLevel = currentLevel;
+            localStorage.setItem("statPoints", statPoints);
+            localStorage.setItem("lastLevel", lastLevel);
+        }
+    }
+
+    /* ---- Update the Basic Info display ---- */
+    function updateDisplay() {
+        const level       = getLevel(totalXP);
+        const xpIntoLevel = totalXP % XP_PER_LEVEL;
+
+        document.getElementById("levelDisplay").textContent    = level;
+        document.getElementById("rankDisplay").textContent     = getRank(level);
+        document.getElementById("expDisplay").textContent      = `${xpIntoLevel} / ${XP_PER_LEVEL}`;
+        document.getElementById("statPointsDisplay").textContent = statPoints;
+    }
+
+    /* ---- Load all individual stats ---- */
+    function loadStats() {
+        statKeys.forEach(key => {
+            const val = getNum(`stat_${key}`);
+            document.getElementById(`stat-${key}`).textContent = val;
+        });
+    }
+
+    /* ---- Plus button handler ---- */
+    function addStat(key) {
+        if (statPoints <= 0) {
+            alert("No stat points available! Complete exercises to level up.");
+            return;
+        }
+
+        statPoints--;
+        localStorage.setItem("statPoints", statPoints);
+
+        const current = getNum(`stat_${key}`);
+        const newVal  = current + 1;
+        localStorage.setItem(`stat_${key}`, newVal);
+        document.getElementById(`stat-${key}`).textContent = newVal;
+
+        document.getElementById("statPointsDisplay").textContent = statPoints;
+
+        /* Dim all + buttons if points run out */
+        updatePlusButtons();
+    }
+
+    function updatePlusButtons() {
+        document.querySelectorAll(".plus-btn").forEach(btn => {
+            btn.disabled = statPoints <= 0;
+        });
+    }
+
+    /* ---- Run on load ---- */
+    checkLevelUps();
+    updateDisplay();
+    loadStats();
+    updatePlusButtons();
+</script>
+<script>
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
