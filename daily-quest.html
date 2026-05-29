@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <title>Elevation System</title>
+    <style>
+        body{
+            background:#0a0f1c;
+            color: white;
+            font-family:Arial, Helvetica, sans-serif;
+            margin:0;
+            padding:0;
+        }
+        .container{
+            padding:15px;
+        }
+        .top-card{
+            background:#111a2e;
+            padding:12px 15px;
+            margin-bottom:15px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,229,255,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .top-card a{
+            font-size: clamp(24px, 6vw, 45px);
+            text-decoration: none;
+        }
+        .top-card span{
+            font-size: clamp(24px, 6vw, 45px);
+            border: 2px solid #00e5ff;
+            border-radius: 10px;
+            padding: 2px 8px;
+        }
+        .top-card h2{
+            margin: 0;
+            font-size: clamp(16px, 4vw, 24px);
+        }
+        h2{
+            color: #00e5ff;
+            text-shadow: 0 0 10px rgba(239, 13, 43, 0.888);
+        }
+        .card{
+            background:#111a2e;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,229,255,0.3);
+            text-align: center;
+        }
+        h3{ 
+            color: #00e5ff;
+            text-shadow: 0 0 10px rgba(51, 203, 241, 0.888);
+            margin: 15px auto;
+            border-bottom: 3px solid #00e5ff;
+            border-radius: 50%;
+            width: fit-content;
+            font-size: clamp(18px, 5vw, 25px);
+        }
+        .quest-details{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quest-card{
+            border: 1px solid #00e5ff;
+            box-shadow: 0 0 20px rgba(0,229,255,0.4);
+            margin: 15px;
+            border-radius: 10px;
+            padding: 15px;
+            background:#111a2e;
+        }
+
+        .quest-title{
+            color:#00e5ff;
+            font-size: clamp(14px, 3.5vw, 18px);
+            margin-bottom:20px;
+        }
+
+        .quest-item{
+            margin-bottom:15px;
+        }
+
+        .quest-item p{
+            display:flex;
+            justify-content:space-between;
+            font-size: clamp(13px, 3.5vw, 16px);
+            margin: 0 0 6px 0;
+        }
+
+        .progress-bar{
+            width:100%;
+            height:8px;
+            background:#0a0f1c;
+            border-radius:5px;
+            margin-top:5px;
+        }
+
+        .progress{
+            width:0%;
+            height:100%;
+            background:#00e5ff;
+            box-shadow:0 0 10px #00e5ff;
+            border-radius:5px;
+            transition: width 0.4s ease;
+        }
+
+        .reward{
+            margin-top:20px;
+            color:#00e5ff;
+            font-size: clamp(14px, 3.5vw, 18px);
+        }
+
+        .warning{
+            margin-top:20px;
+            border:1px solid red;
+            padding:10px;
+            color:red;
+            box-shadow:0 0 10px rgba(255,0,0,0.5);
+            border-radius: 6px;
+            font-size: clamp(13px, 3vw, 15px);
+        }
+
+        .warning span{
+            font-weight:bold;
+            font-size: clamp(15px, 4vw, 18px);
+        }
+
+        .input-area{
+            margin-top:8px;
+            display:flex;
+            gap:8px;
+        }
+
+        .input-area input{
+            flex:1;
+            padding:10px 8px;
+            background:#0a0f1c;
+            border:1px solid #00e5ff;
+            color:white;
+            border-radius:5px;
+            font-size: 16px; /* prevents iOS zoom on focus */
+            min-height: 44px;
+        }
+
+        .input-area button{
+            background:#00e5ff;
+            border:none;
+            padding:10px 14px;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight: bold;
+            font-size: 15px;
+            min-height: 44px;
+            min-width: 60px;
+            color: #0a0f1c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       <div class="top-card">
+            <a href="System1.html">🏚️</a>
+            <span>🔔</span>
+            <h2>QUEST DETAILS</h2>
+       </div>
+    </div>
+
+   <div class="card quest-card">
+    
+    <p class="quest-title">[Daily Quest: Strength Training is active]</p>
+
+    <div class="quest-details">
+        <h3>GOAL</h3>
+
+        <div class="quest-item" data-goal="30">
+    <p>
+        Push-ups 
+        <span class="quest-text">[00/30]</span>
+    </p>
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+    <div class="input-area">
+        <input type="number" inputmode="numeric" placeholder="Enter reps">
+        <button onclick="updateQuest(this)">Add</button>
+    </div>
+</div>
+
+<div class="quest-item" data-goal="30">
+    <p>
+        Squats 
+        <span class="quest-text">[00/30]</span>
+    </p>
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+    <div class="input-area">
+        <input type="number" inputmode="numeric" placeholder="Enter reps">
+        <button onclick="updateQuest(this)">Add</button>
+    </div>
+</div>
+
+<div class="quest-item" data-goal="7">
+    <p>
+        Pull-ups 
+        <span class="quest-text">[00/7]</span>
+    </p>
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+    <div class="input-area">
+        <input type="number" inputmode="numeric" placeholder="Enter reps">
+        <button onclick="updateQuest(this)">Add</button>
+    </div>
+</div>
+
+<div class="quest-item" data-goal="30">
+    <p>
+        Jump Rope 
+        <span class="quest-text">[00/30]mins</span>
+    </p>
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+    <div class="input-area">
+        <input type="number" inputmode="numeric" placeholder="Enter mins">
+        <button onclick="updateQuest(this)">Add</button>
+    </div>
+</div>
+
+<div class="quest-item" data-goal="1">
+    <p>
+        Plank 
+        <span class="quest-text">[00/1]min</span>
+    </p>
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
+    <div class="input-area">
+        <input type="number" inputmode="numeric" placeholder="Enter mins">
+        <button onclick="updateQuest(this)">Add</button>
+    </div>
+</div>
+
+    </div>
+
+    <div class="reward">
+        ✅ Reward: <span>+3 Stat Points</span>
+    </div>
+
+    <div class="warning">
+        <span>⚠ WARNING</span>
+        <p>Failure to complete the quest will result in a penalty of -5 Strength</p>
+    </div>
+
+</div>
+</body>
+<script>
+
+window.onload = function(){
+    checkDailyReset();
+    loadProgress();
+}
+
+function updateQuest(button){
+    let quest = button.closest(".quest-item");
+    let input = quest.querySelector("input");
+    let progressBar = quest.querySelector(".progress");
+    let text = quest.querySelector(".quest-text");
+
+    let goal = parseInt(quest.dataset.goal);
+    let value = parseInt(input.value);
+
+    if(!value) return;
+
+    let current = text.innerText.match(/\d+/)[0];
+    current = parseInt(current);
+    current += value;
+    if(current > goal){ current = goal; }
+
+    text.innerText = `[${current}/${goal}]`;
+    let percent = (current / goal) * 100;
+    progressBar.style.width = percent + "%";
+    input.value = "";
+    saveProgress();
+}
+
+function saveProgress(){
+    let quests = document.querySelectorAll(".quest-item");
+    let data = [];
+    quests.forEach(quest=>{
+        let text = quest.querySelector(".quest-text").innerText;
+        data.push(text);
+    });
+    localStorage.setItem("dailyQuests", JSON.stringify(data));
+}
+
+function loadProgress(){
+    let saved = localStorage.getItem("dailyQuests");
+    if(!saved) return;
+
+    let data = JSON.parse(saved);
+    let quests = document.querySelectorAll(".quest-item");
+
+    quests.forEach((quest,index)=>{
+        let text = quest.querySelector(".quest-text");
+        let progressBar = quest.querySelector(".progress");
+        text.innerText = data[index];
+        let numbers = data[index].match(/\d+/g);
+        let current = numbers[0];
+        let goal = numbers[1];
+        let percent = (current/goal)*100;
+        progressBar.style.width = percent + "%";
+    });
+}
+
+function checkDailyReset(){
+    let lastReset = localStorage.getItem("lastReset");
+    let today = new Date().toDateString();
+    if(lastReset !== today){
+        localStorage.removeItem("dailyQuests");
+        localStorage.setItem("lastReset", today);
+    }
+}
+
+</script>
+</html>

@@ -1,0 +1,54 @@
+const CACHE_NAME = "elevation-system-v2";
+
+const ASSETS = [
+  "System1.html",
+  "daily-quest.html",
+  "main-quest.html",
+  "side-quest.html",
+  "Skills.html",
+  "abs.html",
+  "backday.html",
+  "chestday.html",
+  "legs.html",
+  "shoulder.html",
+  "stamina.html",
+  "triceps.html",
+  "css/system1.css",
+  "css/main-quest.css",
+  "all-workout/Database.js",
+  "img/logo-192.png",
+  "img/logo-512.png",
+  "img/logo.png",
+  "img/shadow-avatar.png",
+  "img/chest-day.png",
+  "img/back.png",
+  "img/shoulder.png",
+  "img/legs.png",
+  "img/abs.png",
+  "img/b-abs.png",
+  "img/strength.png",
+  "img/stamina.png",
+  "manifest.json"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(cached => cached || fetch(event.request))
+  );
+});
