@@ -342,7 +342,7 @@ const selectedQuest = quests[currentTarget];
    XP SYSTEM
 ========================= */
 let totalXP = parseInt(localStorage.getItem("totalXP")) || 0;
-const XP_PER_LEVEL = 500; // change this to whatever you want
+const XP_PER_LEVEL = 500; 
 
 function getLevel(xp) {
     return Math.floor(xp / XP_PER_LEVEL) + 1;
