@@ -412,9 +412,7 @@ function markDone(index, xp, doneKey) {
     console.log(`Total XP: ${totalXP} | Level: ${getLevel(totalXP)}`);
 }
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("service-worker.js");
-}
+
 
 
 //=================
@@ -440,4 +438,8 @@ function CheckDailyReset(){
 
         localStorage.setItem("lastReset", today);
    }
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
 }
