@@ -4,8 +4,6 @@ const ASSETS = [
   "index.html",
   "daily-quest.html",
   "main-quest.html",
-  "side-quest.html",
-  "Skills.html",
   "abs.html",
   "backday.html",
   "chestday.html",
