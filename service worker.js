@@ -47,7 +47,7 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
-// Fetch: serve from cache, fall back to network
+// Fetch: serve from cache, but network first
 self.addEventListener("fetch", event => {
   event.respondWith(
     fetch(event.request)
