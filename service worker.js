@@ -1,4 +1,4 @@
-const CACHE_NAME = "elevation-system-v1";
+const CACHE_NAME = "elevation-system-v2";
 
 const ASSETS = [
   "System1.html",
