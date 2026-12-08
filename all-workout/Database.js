@@ -348,6 +348,13 @@ function getLevel(xp) {
     return Math.floor(xp / XP_PER_LEVEL) + 1;
 }
 
+
+/*===========
+calling the daily reset
+==========*/
+
+CheckDailyReset();
+
 /* =========================
    DISPLAY EXERCISES
 ========================= */
@@ -409,3 +416,28 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("service-worker.js");
 }
 
+
+//=================
+//  Daily reet check
+//================
+
+
+function CheckDailyReset(){
+   let lastReset = localStorage.getItem("lastReset");
+   let today = new Date().toDateString();
+
+   if(lastReset != today){
+        // Collect keys first, then remove (removing while looping shifts indexes)
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key.startsWith("done_")) {
+                keysToRemove.push(key);
+            }
+        }
+
+        keysToRemove.forEach(key => localStorage.removeItem(key));
+
+        localStorage.setItem("lastReset", today);
+   }
+}
