@@ -1,7 +1,7 @@
 const CACHE_NAME = "elevation-system-v2";
 
 const ASSETS = [
-  "System1.html",
+  "index.html",
   "daily-quest.html",
   "main-quest.html",
   "side-quest.html",
